@@ -1,0 +1,150 @@
+/*
+ * Дизайн-система (з style-guide.md):
+ * - Yellow: hsl(40, 98%, 82%)
+ * - White: hsl(0, 0%, 100%)
+ * - Gray 500: hsl(0, 0%, 42%)
+ * - Gray 950: hsl(0, 0%, 7%)
+ * - Font: Figtree, Weights: 500, 800
+ * - Paragraph size: 16px
+*/
+
+:root {
+    --color-yellow: hsl(40, 98%, 82%);
+    --color-white: hsl(0, 0%, 100%);
+    --color-gray-500: hsl(0, 0%, 42%);
+    --color-gray-950: hsl(0, 0%, 7%);
+    --font-weight-medium: 500;
+    --font-weight-extrabold: 800;
+    --card-border-radius: 16px;
+    --image-border-radius: 10px;
+}
+
+/* 1. Скидання та Глобальні Стилі */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Фон тіла - Жовтий */
+    background-color: var(--color-yellow);
+    /* Сімейство шрифтів та розмір параграфа 16px */
+    font-family: 'Figtree', sans-serif;
+    font-size: 16px;
+    /* Центрування картки на екрані за допомогою Flexbox */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. Стилі Картки (.card) */
+.card {
+    /* Вимога: Фіксована максимальна ширина (використовуємо 384px) */
+    max-width: 384px;
+    /* Вимога: Закруглені кути */
+    border-radius: var(--card-border-radius);
+    background-color: var(--color-white);
+    /* Вимога: Тінь (початковий стан) */
+    box-shadow: 8px 8px 0 0 var(--color-gray-950);
+    border: 1px solid var(--color-gray-950);
+    padding: 24px;
+    /* Вимога: Контент, розташований у вертикальному порядку (Flexbox) */
+    display: flex;
+    flex-direction: column;
+    gap: 24px; /* Загальний простір між елементами верхнього рівня */
+
+    /* Перехід для плавного ефекту hover */
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+/* 3. Ефект Hover для Картки */
+.card:hover {
+    /* Зсув тіні для ефекту "підняття" */
+    transform: translate(-4px, -4px);
+    box-shadow: 16px 16px 0 0 var(--color-gray-950);
+}
+
+/* 4. Стилі Зображення */
+.card__image {
+    width: 100%;
+    border-radius: var(--image-border-radius);
+    /* Зображення не має переростати свій контейнер */
+    display: block;
+}
+
+/* 5. Стилі Контентної Частини */
+.card__content {
+    /* Додатковий Flexbox для елементів всередині контенту */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 6. Стилі Тегу Категорії */
+.card__tag {
+    /* Тег є інтерактивним (хоча тут стилізований як static span) */
+    background-color: var(--color-yellow);
+    color: var(--color-gray-950);
+    font-weight: var(--font-weight-extrabold);
+    /* Виглядає як невелика кнопка/лейбл */
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.9em; /* Трохи менший шрифт */
+    align-self: flex-start; /* Щоб не розтягувався на всю ширину */
+    cursor: pointer;
+}
+
+/* 7. Стилі Дати */
+.card__date {
+    color: var(--color-gray-950);
+    font-weight: var(--font-weight-medium);
+    font-size: 1em;
+}
+
+/* 8. Стилі Заголовка */
+.card__title {
+    /* Вимога: Заголовок → h2 або h3 */
+    font-size: 24px;
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-gray-950);
+    cursor: pointer;
+    /* Перехід для плавного ефекту hover */
+    transition: color 0.2s;
+}
+
+/* Ефект Hover для Заголовка (вимога з дизайну hover.jpg) */
+.card__title:hover {
+    color: var(--color-yellow);
+}
+
+/* 9. Стилі Опису */
+.card__description {
+    /* Колір, як у дизайні - Gray 500 */
+    color: var(--color-gray-500);
+    line-height: 1.5;
+    font-weight: var(--font-weight-medium);
+}
+
+/* 10. Стилі Автора (використовуємо Flexbox для горизонтального розташування) */
+.card__author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px; /* Додатковий відступ від опису */
+}
+
+.card__author-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: block;
+}
+
+.card__author-name {
+    color: var(--color-gray-950);
+    font-weight: var(--font-weight-extrabold);
+    font-size: 0.9em;
+}
